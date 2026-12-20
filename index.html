@@ -479,7 +479,7 @@ function seed() {
       { id: 3, user_id: 'u-gv02', kind: 'login', at: new Date(now - 6 * H).toISOString(), lat: 19.0571, lng: 79.4911, accuracy_m: 15, photo_path: null, sample: true },
     ],
     bookings: [{ customer_id: 's-c3', status: 'advance', plot_no: 'Plot 24', total_price: 1200000, booking_amount: 21000, booking_date: dayStr(new Date(now - 5 * 24 * H)), advance_amount: 100000, advance_date: dayStr(new Date(now - 48 * H)), agreement_date: today, balance_paid: 0, registration_date: dayStr(new Date(now + 10 * 24 * H)), balance_due_date: dayStr(new Date(now + 10 * 24 * H)), payment_note: 'UPI', created_by: 'u-gv02', created_at: new Date(now - 48 * H).toISOString(), updated_by: 'u-gv02', updated_at: new Date(now - 48 * H).toISOString(), edit_count: 0 }], bkVersions: [],
-    settings: { instagram_url: '', website_url: '', office_phone: '', company_name: 'Green Valley – Omkara Groups' },
+    settings: { instagram_url: '', website_url: 'https://bapuraotanduri8181-arch.github.io/greenvalley/', office_phone: '', company_name: 'Green Valley – Omkara Groups' },
     files: {}, nextAtt: 4,
   };
 }
@@ -802,17 +802,18 @@ async function viewForm(c) {
   </form>`;
 }
 
+const GV_SITE = 'https://bapuraotanduri8181-arch.github.io/greenvalley/';
 function waLinks(c) {
-  const st = S.settings, p = normPhone(c.phone), office = st.office_phone ? (S.lang === 'te' ? `\nవివరాలకు: ${st.office_phone}` : `\nFor details: ${st.office_phone}`) : '';
+  const st = S.settings, web = st.website_url || GV_SITE, webLine = S.lang === 'te' ? `\n🌐 ప్లాట్ సైజులు, లేఅవుట్, ఫోటోలు: ${web}` : `\n🌐 Plot sizes, layout and photos: ${web}`, p = normPhone(c.phone), office = st.office_phone ? (S.lang === 'te' ? `\nవివరాలకు: ${st.office_phone}` : `\nFor details: ${st.office_phone}`) : '';
   const nm = c.name.replace(/\s*\(నమూనా\)/, '');
   const msg = {
     insta: S.lang === 'te' ? `నమస్కారం ${nm} గారు, గ్రీన్ వ్యాలీ (ఓంకార గ్రూప్స్) నుండి. మా వెంచర్ ఫోటోలు, వీడియోలు ఇక్కడ చూడండి: ${st.instagram_url}${office}` : `Hello ${nm}, greetings from Green Valley (Omkara Groups). See our venture photos and videos here: ${st.instagram_url}${office}`,
-    web: S.lang === 'te' ? `నమస్కారం ${nm} గారు, గ్రీన్ వ్యాలీ కొత్త అప్‌డేట్స్ మా వెబ్‌సైట్‌లో చూడండి: ${st.website_url}${office}` : `Hello ${nm}, see the latest Green Valley updates on our website: ${st.website_url}${office}`,
-    visit: S.lang === 'te' ? `నమస్కారం ${nm} గారు, గ్రీన్ వ్యాలీ సైట్ విజిట్${c.site_visit_date ? ' ' + fmtDate(c.site_visit_date) + ' న' : ''} ఏర్పాటు చేస్తున్నాం. మీకు ఏ టైం వీలవుతుందో చెప్పండి.${office}` : `Hello ${nm}, we are arranging your Green Valley site visit${c.site_visit_date ? ' on ' + fmtDate(c.site_visit_date) : ''}. Please tell us a suitable time.${office}`,
-    follow: S.lang === 'te' ? `నమస్కారం ${nm} గారు, గ్రీన్ వ్యాలీ గురించి ఆలోచించారా? ఏమైనా సందేహాలు ఉంటే మాకు చెప్పండి.${office}` : `Hello ${nm}, have you thought about Green Valley? Let us know if you have any questions.${office}`,
+    web: S.lang === 'te' ? `నమస్కారం ${nm} గారు, గ్రీన్ వ్యాలీ (గోలేటి, ఆసిఫాబాద్) – DTCP & TG RERA అనుమతి ఉన్న ఓపెన్ ప్లాట్లు. ప్లాట్ సైజులు, లేఅవుట్, ఫోటోలు మా వెబ్‌సైట్‌లో చూడండి: ${web}${office}` : `Hello ${nm}, Green Valley (Golet, Asifabad) – DTCP & TG RERA approved open plots. See plot sizes, layout and photos on our website: ${web}${office}`,
+    visit: S.lang === 'te' ? `నమస్కారం ${nm} గారు, గ్రీన్ వ్యాలీ సైట్ విజిట్${c.site_visit_date ? ' ' + fmtDate(c.site_visit_date) + ' న' : ''} ఏర్పాటు చేస్తున్నాం. మీకు ఏ టైం వీలవుతుందో చెప్పండి.${webLine}${office}` : `Hello ${nm}, we are arranging your Green Valley site visit${c.site_visit_date ? ' on ' + fmtDate(c.site_visit_date) : ''}. Please tell us a suitable time.${webLine}${office}`,
+    follow: S.lang === 'te' ? `నమస్కారం ${nm} గారు, గ్రీన్ వ్యాలీ గురించి ఆలోచించారా? ఏమైనా సందేహాలు ఉంటే మాకు చెప్పండి.${webLine}${office}` : `Hello ${nm}, have you thought about Green Valley? Let us know if you have any questions.${webLine}${office}`,
   };
   const u = m => `https://wa.me/${p}?text=${encodeURIComponent(m)}`;
-  return { insta: st.instagram_url ? u(msg.insta) : null, web: st.website_url ? u(msg.web) : null, visit: u(msg.visit), follow: u(msg.follow) };
+  return { insta: st.instagram_url ? u(msg.insta) : null, web: u(msg.web), visit: u(msg.visit), follow: u(msg.follow) };
 }
 
 async function viewSaved(id) {
@@ -1206,7 +1207,7 @@ async function viewConfig() {
   return `<h1>${t('config')}</h1>
   <form class="card" id="cfg-form">
     <div class="field"><label for="s-insta">${t('cInsta')}</label><input type="url" id="s-insta" value="${esc(s.instagram_url)}" placeholder="https://instagram.com/…"></div>
-    <div class="field"><label for="s-web">${t('cWeb')}</label><input type="url" id="s-web" value="${esc(s.website_url)}" placeholder="https://…"></div>
+    <div class="field"><label for="s-web">${t('cWeb')}</label><input type="url" id="s-web" value="${esc(s.website_url)}" placeholder="https://bapuraotanduri8181-arch.github.io/greenvalley/"></div>
     <div class="field"><label for="s-office">${t('cOffice')}</label><input type="tel" id="s-office" value="${esc(s.office_phone)}"></div>
     <div class="field"><label for="s-company">${t('cCompany')}</label><input type="text" id="s-company" value="${esc(s.company_name)}"></div>
     <button class="btn block" type="submit">${t('save')}</button>
